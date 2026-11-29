@@ -7,7 +7,8 @@ import 'package:get_it/get_it.dart';
 final getIt = GetIt.instance;
 
 void setUpGetIt() {
-  getIt.registerSingleton<ApiServices>(ApiServices(Dio()));
+  getIt.registerSingleton<Dio>(createApiDio());
+  getIt.registerSingleton<ApiServices>(ApiServices(getIt.get<Dio>()));
   getIt.registerSingleton<HomeRepoImpl>(HomeRepoImpl(getIt.get<ApiServices>()));
   getIt.registerSingleton<SearchRepoImpl>(
       SearchRepoImpl(getIt.get<ApiServices>()));
