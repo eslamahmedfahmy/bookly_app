@@ -11,18 +11,15 @@ class CustomTextfied extends StatelessWidget {
     return TextField(
       autofocus: true,
       onChanged: (value) {
-        BlocProvider.of<SearchCubit>(context).fetchSearchResults(search: value);
+        BlocProvider.of<SearchCubit>(context).search(value);
       },
       decoration: InputDecoration(
         border: border,
         enabledBorder: border,
         focusedBorder: border,
-        suffixIcon: IconButton(
-          onPressed: () {},
-          icon: const Icon(
-            Icons.search,
-            color: Colors.grey,
-          ),
+        suffixIcon: const Icon(
+          Icons.search,
+          color: Colors.grey,
         ),
         hintText: 'Search',
       ),
