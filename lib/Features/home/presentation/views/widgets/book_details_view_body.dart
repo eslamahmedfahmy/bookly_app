@@ -4,7 +4,7 @@ import 'package:bookly_app/Features/home/presentation/views/widgets/book_details
 import 'package:bookly_app/Features/home/presentation/views/widgets/book_image.dart';
 import 'package:bookly_app/Features/home/presentation/views/widgets/similar_books.dart';
 import 'package:bookly_app/core/models/book_model/book_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BookDetailsViewBody extends StatelessWidget {
   const BookDetailsViewBody({super.key, required this.book});

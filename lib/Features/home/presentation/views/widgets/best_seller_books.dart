@@ -1,7 +1,7 @@
 import 'package:bookly_app/Features/home/presentation/manger/cubit/newest_books_cubit/newest_books_cubit.dart';
 import 'package:bookly_app/Features/home/presentation/views/widgets/best_seller_item.dart';
 import 'package:bookly_app/Features/home/presentation/views/widgets/newest_books_shimmer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class BestSellerBooks extends StatelessWidget {

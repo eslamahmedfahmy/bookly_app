@@ -1,6 +1,6 @@
 import 'package:bookly_app/core/models/book_model/book_model.dart';
 import 'package:bookly_app/core/utils/styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BookDesc extends StatelessWidget {
   const BookDesc({super.key, required this.book});
@@ -12,7 +12,7 @@ class BookDesc extends StatelessWidget {
       padding: const EdgeInsets.all(16.0),
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.grey.withOpacity(0.08),
+        color: Colors.grey.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(16.0),
       ),
       child: Column(

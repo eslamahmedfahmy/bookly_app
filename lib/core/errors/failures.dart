@@ -9,25 +9,25 @@ abstract class Failure {
 class ServerFailure extends Failure {
   ServerFailure(super.errorMessage);
 
-  factory ServerFailure.fromDioError(DioError dioError) {
+  factory ServerFailure.fromDioError(DioException dioError) {
     switch (dioError.type) {
-      case DioErrorType.connectionTimeout:
+      case DioExceptionType.connectionTimeout:
         return ServerFailure('Connection timeout');
-      case DioErrorType.sendTimeout:
+      case DioExceptionType.sendTimeout:
         return ServerFailure('Send Timeout');
-      case DioErrorType.receiveTimeout:
+      case DioExceptionType.receiveTimeout:
         return ServerFailure('Receive Timeout');
-      case DioErrorType.badCertificate:
+      case DioExceptionType.badCertificate:
         return ServerFailure(
             'The connection to the server could not be established');
-      case DioErrorType.badResponse:
+      case DioExceptionType.badResponse:
         return ServerFailure.fromResponse(
             dioError.response!.statusCode!, dioError.response!.data);
-      case DioErrorType.cancel:
+      case DioExceptionType.cancel:
         return ServerFailure('Request Canceled');
-      case DioErrorType.connectionError:
+      case DioExceptionType.connectionError:
         return ServerFailure('Connection Error,please try again!');
-      case DioErrorType.unknown:
+      case DioExceptionType.unknown:
         if (dioError.error is SocketException) {
           return ServerFailure(
               'No Internet Connection, please check your internet and try again');

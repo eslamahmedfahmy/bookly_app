@@ -1,7 +1,7 @@
 import 'package:bookly_app/Features/home/presentation/views/widgets/book_rating.dart';
 import 'package:bookly_app/core/models/book_model/book_model.dart';
 import 'package:bookly_app/core/utils/styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BookDetails extends StatelessWidget {
   const BookDetails({
@@ -29,7 +29,7 @@ class BookDetails extends StatelessWidget {
           Text(
             book.volumeInfo.authors?[0] ?? '',
             style: Styles.text18.copyWith(
-                color: Colors.white.withOpacity(0.7),
+                color: Colors.white.withValues(alpha: 0.7),
                 fontWeight: FontWeight.w500),
           ),
           const SizedBox(

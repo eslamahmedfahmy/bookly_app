@@ -1,11 +1,11 @@
 import 'package:bookly_app/constants.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract class Styles {
   static TextStyle text14 = TextStyle(
       fontSize: 14,
       fontWeight: FontWeight.w400,
-      color: Colors.white.withOpacity(0.5));
+      color: Colors.white.withValues(alpha: 0.5));
   static const text16 = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w500,

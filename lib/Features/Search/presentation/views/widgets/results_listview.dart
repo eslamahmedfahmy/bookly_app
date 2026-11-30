@@ -1,6 +1,6 @@
 import 'package:bookly_app/Features/home/presentation/views/widgets/best_seller_item.dart';
 import 'package:bookly_app/core/models/book_model/book_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ResultsListView extends StatelessWidget {
   const ResultsListView({

@@ -3,7 +3,7 @@ import 'package:bookly_app/Features/home/presentation/views/widgets/best_seller_
 import 'package:bookly_app/Features/home/presentation/views/widgets/failure_ui.dart';
 import 'package:bookly_app/Features/home/presentation/views/widgets/featured_books.dart';
 import 'package:bookly_app/core/utils/styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomeViewBody extends StatelessWidget {
