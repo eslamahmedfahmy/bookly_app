@@ -1,6 +1,6 @@
 import 'package:bookly_app/Features/home/presentation/manger/cubit/featured_books_cubit/featured_books_cubit.dart';
 import 'package:bookly_app/Features/home/presentation/views/widgets/featured_books_shimmer.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'featured_book_item.dart';

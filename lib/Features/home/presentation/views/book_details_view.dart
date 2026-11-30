@@ -2,7 +2,7 @@ import 'package:bookly_app/Features/home/presentation/manger/cubit/similar_books
 import 'package:bookly_app/Features/home/presentation/views/widgets/book_details_view_body.dart';
 import 'package:bookly_app/Features/home/presentation/views/widgets/custom_app_bar.dart';
 import 'package:bookly_app/core/models/book_model/book_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 

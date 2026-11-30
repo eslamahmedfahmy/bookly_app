@@ -21,7 +21,7 @@ class HomeRepoImpl implements HomeRepo {
       }
       return right(newestBooks);
     } catch (e) {
-      if (e is DioError) {
+      if (e is DioException) {
         return left(ServerFailure.fromDioError(e));
       } else {
         return left(ServerFailure(e.toString()));
@@ -41,7 +41,7 @@ class HomeRepoImpl implements HomeRepo {
       }
       return right(featuredBooks);
     } catch (e) {
-      if (e is DioError) {
+      if (e is DioException) {
         return left(ServerFailure.fromDioError(e));
       } else {
         return left(ServerFailure(e.toString()));
@@ -64,7 +64,7 @@ class HomeRepoImpl implements HomeRepo {
       }
       return right(featuredBooks);
     } catch (e) {
-      if (e is DioError) {
+      if (e is DioException) {
         return left(ServerFailure.fromDioError(e));
       } else {
         return left(ServerFailure(e.toString()));

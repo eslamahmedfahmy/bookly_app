@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 PreferredSizeWidget customAppBar(
     {List<Widget>? actions, required Widget title}) {

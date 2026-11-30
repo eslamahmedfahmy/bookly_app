@@ -3,7 +3,7 @@ import 'package:bookly_app/Features/home/presentation/views/widgets/similar_book
 import 'package:bookly_app/Features/home/presentation/views/widgets/similar_books_shimmer.dart';
 import 'package:bookly_app/core/models/book_model/book_model.dart';
 import 'package:bookly_app/core/utils/styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SimilarBooks extends StatelessWidget {

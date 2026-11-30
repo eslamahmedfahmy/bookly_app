@@ -1,7 +1,7 @@
 import 'package:bookly_app/Features/Search/presentation/manager/cubits/search_cubit/search_cubit.dart';
 import 'package:bookly_app/Features/Search/presentation/views/widgets/results_listview.dart';
 import 'package:bookly_app/core/utils/styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lottie/lottie.dart';
 
