@@ -9,12 +9,14 @@ class CustomButton extends StatelessWidget {
     this.borderRadius,
     this.btnTextColor = Colors.white,
     this.onPressed,
+    this.icon,
   });
   final String btnText;
   final Color btnTextColor;
   final Color backgroundColor;
   final BorderRadiusGeometry? borderRadius;
   final void Function()? onPressed;
+  final Widget? icon;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -26,9 +28,21 @@ class CustomButton extends StatelessWidget {
               borderRadius: borderRadius ?? BorderRadius.circular(12.0),
             )),
         onPressed: onPressed,
-        child: Text(
-          btnText,
-          style: Styles.text16.copyWith(color: btnTextColor),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[
+              icon!,
+              const SizedBox(width: 8),
+            ],
+            Flexible(
+              child: Text(
+                btnText,
+                overflow: TextOverflow.ellipsis,
+                style: Styles.text16.copyWith(color: btnTextColor),
+              ),
+            ),
+          ],
         ),
       ),
     );

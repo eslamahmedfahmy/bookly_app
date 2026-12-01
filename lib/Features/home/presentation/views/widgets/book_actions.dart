@@ -1,6 +1,7 @@
 import 'package:bookly_app/core/functions/launch_url.dart';
 import 'package:bookly_app/core/models/book_model/book_model.dart';
 import 'package:bookly_app/core/widgets/custom_button.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BookActions extends StatelessWidget {
@@ -22,6 +23,8 @@ class BookActions extends StatelessWidget {
                   openURl(url: book.accessInfo?.pdf?.downloadLink);
                 },
                 btnText: 'download',
+                icon: const FaIcon(FontAwesomeIcons.download,
+                    size: 14, color: Colors.black),
                 backgroundColor: Colors.white,
                 btnTextColor: Colors.black,
                 borderRadius: const BorderRadius.only(
@@ -35,6 +38,8 @@ class BookActions extends StatelessWidget {
               onPressed: () async {
                 openURl(url: book.volumeInfo.previewLink);
               },
+              icon: const FaIcon(FontAwesomeIcons.arrowUpRightFromSquare,
+                  size: 14, color: Colors.white),
               btnText: book.volumeInfo.previewLink == null
                   ? 'preview unavailable'
                   : 'preview',
