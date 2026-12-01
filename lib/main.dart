@@ -8,8 +8,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-void main() {
-  setUpGetIt();
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await setUpGetIt();
   runApp(const BooklyApp());
 }
 

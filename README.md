@@ -8,7 +8,7 @@ A Flutter book discovery app powered by the Google Books API: browse featured an
 - Search by title
 - Book details with link out to preview
 - Lottie / shimmer loading states, native splash
-- Local caching with Hive
+- Local caching with Hive: the last featured and newest feeds are shown when the network is down (similar books and search are not cached)
 
 [![Flutter CI](https://github.com/eslamahmedfahmy/bookly_app/actions/workflows/flutter.yml/badge.svg)](https://github.com/eslamahmedfahmy/bookly_app/actions/workflows/flutter.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
