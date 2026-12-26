@@ -6,15 +6,19 @@ import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
 class SearchRepoImpl implements SearchRepo {
-  ApiServices apiServices;
+  final ApiServices apiServices;
   SearchRepoImpl(this.apiServices);
   @override
   Future<Either<Failure, List<BookModel>>> fetchSearchResults(
       {required String search}) async {
     try {
       var data = await apiServices.get(
-          endPoint:
-          'volumes?q=intitle:$search&Filtering=free-ebooks');
+        endPoint: 'volumes',
+        queryParameters: {
+          'q': 'intitle:$search',
+          'filter': 'free-ebooks',
+        },
+      );
       List<BookModel> books = [];
       if (data['items'] != null) {
         for (var item in data['items']) {

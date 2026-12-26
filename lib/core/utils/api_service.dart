@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
 /// Google Books API root. Endpoints passed to [ApiServices.get] are relative
-/// to this URL, for example `volumes?q=flutter`.
+/// to this URL, for example `volumes`.
 const String kBooksApiBaseUrl = 'https://www.googleapis.com/books/v1/';
 
 /// Shared Dio configuration: one base URL for every request, plus connect,
@@ -34,8 +34,14 @@ class ApiServices {
 
   ApiServices(this.dio);
 
-  Future<Map<String, dynamic>> get({required String endPoint}) async {
-    final response = await dio.get<Map<String, dynamic>>(endPoint);
+  Future<Map<String, dynamic>> get({
+    required String endPoint,
+    Map<String, Object>? queryParameters,
+  }) async {
+    final response = await dio.get<Map<String, dynamic>>(
+      endPoint,
+      queryParameters: queryParameters,
+    );
     return response.data ?? const <String, dynamic>{};
   }
 }

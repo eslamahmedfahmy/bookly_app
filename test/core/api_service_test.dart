@@ -1,3 +1,5 @@
+import 'package:bookly_app/Features/Search/data/repos/search_repo_impl.dart';
+import 'package:bookly_app/Features/home/data/repos/home_repo_impl.dart';
 import 'package:bookly_app/core/utils/api_service.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -82,7 +84,8 @@ void main() {
       final adapter = _FakeAdapter('{"items": []}');
       dio.httpClientAdapter = adapter;
 
-      await ApiServices(dio).get(endPoint: 'volumes?q=flutter');
+      await ApiServices(dio)
+          .get(endPoint: 'volumes', queryParameters: {'q': 'flutter'});
 
       expect(
         adapter.lastRequest!.uri.toString(),
@@ -94,7 +97,8 @@ void main() {
       final dio = createApiDio();
       dio.httpClientAdapter = _FakeAdapter('{"items": [], "totalItems": 0}');
 
-      final data = await ApiServices(dio).get(endPoint: 'volumes?q=flutter');
+      final data = await ApiServices(dio)
+          .get(endPoint: 'volumes', queryParameters: {'q': 'flutter'});
 
       expect(data['totalItems'], 0);
       expect(data['items'], isEmpty);
@@ -104,9 +108,58 @@ void main() {
       final dio = createApiDio();
       dio.httpClientAdapter = _FakeAdapter('null');
 
-      final data = await ApiServices(dio).get(endPoint: 'volumes?q=flutter');
+      final data = await ApiServices(dio)
+          .get(endPoint: 'volumes', queryParameters: {'q': 'flutter'});
 
       expect(data, isEmpty);
+    });
+  });
+
+  test('home feeds send the documented Google Books filter and sort', () async {
+    final adapter = _FakeAdapter('{"items": []}');
+    final dio = Dio(buildApiBaseOptions())..httpClientAdapter = adapter;
+    final repo = HomeRepoImpl(ApiServices(dio));
+
+    await repo.fetchNewestBooks();
+    expect(adapter.lastRequest!.uri.queryParameters, {
+      'q': 'subject:Success',
+      'filter': 'free-ebooks',
+      'orderBy': 'newest',
+      'maxResults': '40',
+    });
+
+    await repo.fetchFeaturedBooks();
+    expect(adapter.lastRequest!.uri.queryParameters, {
+      'q': 'subject:Self-Help',
+      'filter': 'free-ebooks',
+      'orderBy': 'relevance',
+      'maxResults': '40',
+    });
+
+    await repo.fetchSimilarBooks(category: 'Arts & Entertainment');
+    expect(adapter.lastRequest!.uri.queryParameters, {
+      'q': 'subject:Arts & Entertainment',
+      'filter': 'free-ebooks',
+      'orderBy': 'relevance',
+      'maxResults': '40',
+    });
+  });
+
+  test('title search preserves punctuation and Unicode in one parameter',
+      () async {
+    final adapter = _FakeAdapter('{"items": []}');
+    final dio = Dio(buildApiBaseOptions())..httpClientAdapter = adapter;
+    final repo = SearchRepoImpl(ApiServices(dio));
+    const title = 'C++ & أساطير #1?';
+
+    await repo.fetchSearchResults(search: title);
+
+    final uri = adapter.lastRequest!.uri;
+    expect(uri.path, '/books/v1/volumes');
+    expect(uri.fragment, isEmpty);
+    expect(uri.queryParameters, {
+      'q': 'intitle:$title',
+      'filter': 'free-ebooks',
     });
   });
 }

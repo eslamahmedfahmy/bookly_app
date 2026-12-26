@@ -18,12 +18,19 @@ class HomeRepoImpl implements HomeRepo {
     if (items == null || items.isEmpty) return null;
     return items.map(BookModel.fromJson).toList();
   }
+
   @override
   Future<Either<Failure, List<BookModel>>> fetchNewestBooks() async {
     try {
       var data = await apiServices.get(
-          endPoint:
-          'volumes?q=subject:Success&Filtering=free-ebooks&maxResults=40');
+        endPoint: 'volumes',
+        queryParameters: {
+          'q': 'subject:Success',
+          'filter': 'free-ebooks',
+          'orderBy': 'newest',
+          'maxResults': 40,
+        },
+      );
       List<BookModel> newestBooks = [];
       for (var item in data['items'] ?? []) {
         newestBooks.add(BookModel.fromJson(item));
@@ -47,8 +54,14 @@ class HomeRepoImpl implements HomeRepo {
   Future<Either<Failure, List<BookModel>>> fetchFeaturedBooks() async {
     try {
       var data = await apiServices.get(
-          endPoint:
-          'volumes?q=subject:Self-Help&Sorting=relevance&Filtering=free-ebooks&maxResults=40');
+        endPoint: 'volumes',
+        queryParameters: {
+          'q': 'subject:Self-Help',
+          'filter': 'free-ebooks',
+          'orderBy': 'relevance',
+          'maxResults': 40,
+        },
+      );
       List<BookModel> featuredBooks = [];
       for (var item in data['items'] ?? []) {
         featuredBooks.add(BookModel.fromJson(item));
@@ -73,15 +86,19 @@ class HomeRepoImpl implements HomeRepo {
       {required String category}) async {
     try {
       var data = await apiServices.get(
-          endPoint:
-          'volumes?q=subject:$category&Sorting=relevance&Filtering=free-ebooks&maxResults=40');
-      List<BookModel> featuredBooks = [];
-      if (data['items'] != null) {
-        for (var item in data['items']) {
-          featuredBooks.add(BookModel.fromJson(item));
-        }
+        endPoint: 'volumes',
+        queryParameters: {
+          'q': 'subject:$category',
+          'filter': 'free-ebooks',
+          'orderBy': 'relevance',
+          'maxResults': 40,
+        },
+      );
+      final similarBooks = <BookModel>[];
+      for (final item in data['items'] ?? []) {
+        similarBooks.add(BookModel.fromJson(item));
       }
-      return right(featuredBooks);
+      return right(similarBooks);
     } catch (e) {
       if (e is DioException) {
         return left(ServerFailure.fromDioError(e));
