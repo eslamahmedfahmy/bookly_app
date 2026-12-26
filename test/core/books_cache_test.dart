@@ -14,7 +14,10 @@ class _FakeApi extends ApiServices {
   bool offline = false;
 
   @override
-  Future<Map<String, dynamic>> get({required String endPoint}) async {
+  Future<Map<String, dynamic>> get({
+    required String endPoint,
+    Map<String, Object>? queryParameters,
+  }) async {
     if (offline) {
       throw DioException(
         requestOptions: RequestOptions(path: endPoint),

@@ -4,8 +4,8 @@ A Flutter book discovery app powered by the Google Books API: browse featured an
 
 ## Features
 
-- Home feed with featured and newest books (Google Books API)
-- Search by title
+- Home feed with featured and newest free ebooks (Google Books API)
+- Search free ebooks by title
 - Book details with link out to preview
 - Lottie / shimmer loading states, native splash
 - Local caching with Hive: the last featured and newest feeds are shown when the network is down (similar books and search are not cached)
@@ -63,13 +63,7 @@ flutter test
 flutter analyze
 ```
 
-22 tests cover the API service, the home cubits (including a response that lands after the cubit is closed), the search cubit, and the search text field.
-
-## Verification
-
-- `flutter analyze`: no issues. `flutter test`: 22 tests pass. `flutter build web --release` succeeds.
-- CI (`.github/workflows/flutter.yml`) runs analyze, test, a web build and a debug APK build on every push and pull request.
-- Not verified: no run on a physical device or emulator, and no iOS or desktop build. After the dependency update the web build starts and shows its error screen in a network-less sandbox, but loading real books from the Google Books API was not re-checked, and the screenshots above were taken before the update.
+Tests cover request URLs, offline cache fallback, home and search cubits, and the search UI. The URL tests use a fake HTTP adapter, not the live Google Books API. CI also checks web and Android debug builds.
 
 ## Author
 
